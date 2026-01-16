@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#000000">
+    <link rel="apple-touch-icon" href="https://img.icons8.com/color/96/diamond.png">
+    <link rel="icon" type="image/png" href="https://img.icons8.com/color/96/diamond.png">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <title>Titanium Diamond - v8 Ultimate</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;1,400&family=Fredoka+One&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* === ESTILOS ORIGINAIS (MANTIDOS) === */
+        :root {
+            --accent: #d4af37; 
+            --bg-body: linear-gradient(180deg, #000000 0%, #111111 100%);
+            --glass-bg: rgba(20, 20, 20, 0.95);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-shadow: 0 10px 40px rgba(0, 0, 0, 1);
+            --text-main: #f5f5f5;
+            --text-sec: #999999;
+            --input-bg: #1a1a1a;
+            --card-bg: #0a0a0a;
+            --card-border: #222;
+        }
+
+        body.light-mode {
+            --bg-body: linear-gradient(180deg, #f0f0f0 0%, #e0e0e0 100%);
+            --glass-bg: rgba(255, 255, 255, 0.95);
+            --glass-border: rgba(0, 0, 0, 0.1);
+            --glass-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+            --text-main: #111111;
+            --text-sec: #555555;
+            --input-bg: #ffffff;
+            --card-bg: #ffffff;
+            --card-border: #ddd;
+        }
+
+        /* === NOVOS ESTILOS v8 (ACESSIBILIDADE) === */
+        body.high-contrast {
+            --accent: #ffff00 !important; /* Amarelo Puro */
+            --bg-body: #000000 !important;
+            --glass-bg: #000000 !important;
+            --glass-border: #ffffff !important;
+            --glass-shadow: none !important;
+            --text-main: #ffffff !important;
+            --text-sec: #ffff00 !important;
+            --input-bg: #000000 !important;
+            --card-bg: #000000 !important;
+            --card-border: #ffffff !important;
+        }
+        body.high-contrast * { text-shadow: none !important; box-shadow: none !important; border-radius: 0 !important; font-weight: bold !important; }
+        body.high-contrast .glass-header, body.high-contrast .glass-menu { border-bottom: 2px solid white; }
+
+        * { box-sizing: border-box; outline: none; margin: 0; padding: 0; }
+        body { font-family: 'Montserrat', sans-serif; color: var(--text-main); height: 100vh; overflow: hidden; background: var(--bg-body); transition: background 0.3s, color 0.3s; }
+
+        /* HEADER & LAYOUT PADRÃO */
+        .glass-header { background: var(--glass-bg); border-bottom: 1px solid var(--glass-border); padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: var(--glass-shadow); }
+        .logo-area { display: flex; align-items: center; gap: 10px; }
+        .logo-icon { font-size: 28px; color: var(--accent); }
+        .logo-area h1 { font-family: 'Playfair Display', serif; font-size: 20px; margin: 0; color: var(--accent); letter-spacing: 1px; }
+        .header-actions { display: flex; gap: 10px; align-items: center; }
+        .search-group { display: flex; gap: 5px; }
+        .search-wrapper input { padding: 8px 15px; border-radius: 4px; border: 1px solid var(--glass-border); background: var(--input-bg); color: var(--text-main); font-weight: 600; width: 140px; }
+        .search-wrapper input.fridge-active { border-color: #3498db; color: #3498db; }
+        .sort-select { padding: 8px 5px; border-radius: 4px; border: 1px solid var(--glass-border); background: var(--input-bg); color: var(--text-sec); font-size: 11px; cursor: pointer; }
+        .icon-btn { background: none; border: none; font-size: 20px; cursor: pointer; transition: 0.2s; color: var(--text-sec); }
+        .icon-btn:hover { color: var(--accent); transform: rotate(90deg); }
+
+        /* MENU DE CATEGORIAS */
+        .glass-menu { display: flex; gap: 10px; padding: 15px 20px; overflow-x: auto; background: var(--glass-bg); border-bottom: 1px solid var(--glass-border); }
+        .menu-btn { padding: 8px 20px; border-radius: 4px; border: 1px solid var(--glass-border); background: var(--input-bg); cursor: pointer; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-sec); transition: 0.3s; white-space: nowrap; }
+        .menu-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); text-shadow: 0 1px 2px rgba(0,0,0,0.5); }
+
+        /* AREA DE CONTEUDO */
+        .content { height: calc(100vh - 148px); overflow-y: auto; padding: 25px; }
+        .glass-card { background: var(--glass-bg); border-radius: 8px; padding: 25px; margin-bottom: 30px; border: 1px solid var(--glass-border); }
+        .row-inputs { display: flex; gap: 10px; margin-bottom: 10px; }
+        input, select, textarea { width: 100%; padding: 12px; border-radius: 4px; border: 1px solid var(--glass-border); background: var(--input-bg); color: var(--text-main); font-family: inherit; margin-bottom: 8px; }
+        input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+        
+        .gradient-btn { width: 100%; padding: 14px; border: none; border-radius: 4px; background: var(--accent); color: #fff; font-weight: 800; cursor: pointer; text-transform: uppercase; letter-spacing: 2px; margin-top: 10px; text-shadow: 0 1px 2px rgba(0,0,0,0.3); }
+        .gradient-btn:hover { filter: brightness(1.1); }
+
+        /* CARDS DE RECEITA */
+        .recipe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 25px; padding-bottom: 80px; }
+        .recipe-card { background: var(--card-bg); border-radius: 8px; overflow: hidden; border: 1px solid var(--card-border); box-shadow: 0 5px 15px rgba(0,0,0,0.2); position: relative; transition: transform 0.2s; }
+        .recipe-card:hover { border-color: var(--accent); transform: translateY(-5px); }
+        .card-img { width: 100%; height: 180px; object-fit: cover; background: linear-gradient(45deg, #1a1a1a, #2a2a2a); display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-sec); font-size: 12px; position: relative; }
+        .card-body { padding: 20px; }
+        .card-body h3 { font-family: 'Playfair Display', serif; margin: 0 0 8px 0; font-size: 18px; cursor: pointer; color: var(--accent); }
+        .card-badges { position: absolute; top: 10px; right: 10px; display: flex; flex-direction: column; gap: 5px; align-items: flex-end; }
+        .badge { font-size: 10px; padding: 4px 10px; border-radius: 4px; color: #fff; font-weight: bold; text-transform: uppercase; text-shadow: 0 1px 2px rgba(0,0,0,0.5); }
+        .card-actions { display: flex; justify-content: space-between; margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--glass-border); }
+        .act-btn { background: none; border: none; font-size: 16px; cursor: pointer; transition: 0.2s; color: var(--text-sec); }
+        .act-btn:hover { color: var(--accent); transform: scale(1.2); }
+
+        /* UTILS: MODAL */
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 2000; justify-content: center; align-items: center; animation: fadeIn 0.2s; }
+        @keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+        .modal-box { background: var(--card-bg); width: 90%; max-width: 700px; max-height: 90vh; border-radius: 8px; padding: 40px; position: relative; overflow-y: auto; border: 1px solid var(--accent); color: var(--text-main); box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
+        .close-btn { position: absolute; top: 15px; right: 15px; font-size: 30px; border: none; background: none; cursor: pointer; color: var(--text-sec); }
+        #modal-content-area { font-size: 16px; line-height: 1.8; }
+        .checklist-item { padding: 12px 0; border-bottom: 1px solid var(--glass-border); cursor: pointer; display: flex; align-items: center; gap: 15px; color: var(--text-main); transition: color 0.2s; }
+        .checklist-item.checked { text-decoration: line-through; opacity: 0.5; }
+        
+        /* UTILS: VIDEO & BARRAS NUTRI */
+        .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; border-radius:8px; margin-bottom:20px; border:1px solid var(--glass-border); }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+        .nutri-bar-container { display:flex; gap:10px; margin-bottom:15px; }
+        .nutri-item { flex:1; background:var(--input-bg); border-radius:4px; padding:5px; text-align:center; border:1px solid var(--glass-border); }
+        .nutri-val { display:block; font-weight:800; color:var(--text-main); font-size:14px; }
+        .nutri-lbl { font-size:9px; color:var(--text-sec); text-transform:uppercase; }
+        .nutri-visual { height:4px; border-radius:2px; margin-top:5px; width:100%; background:#333; overflow:hidden; }
+        .nutri-fill { height:100%; }
+
+        /* BOTOES MODAL */
+        .modal-tools { margin-top:30px; padding-top:20px; border-top: 1px solid var(--glass-border); display:flex; flex-wrap: wrap; gap:10px; justify-content: flex-end; }
+        .tool-btn { cursor:pointer; background: var(--input-bg); border: 1px solid var(--glass-border); color: var(--text-sec); padding:10px 20px; border-radius: 4px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+        .tool-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+        .tool-btn.cook-mode { background: #e67e22; color: #fff; border-color: #e67e22; }
+
+        /* MODO COZINHA FULLSCREEN */
+        #cook-mode-overlay { display: none; position: fixed; inset: 0; background: #000; z-index: 5000; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; }
+        .step-display { font-size: 28px; line-height: 1.5; color: #fff; font-family: 'Playfair Display'; margin: 20px 0; animation: slideStep 0.3s; max-width: 800px; }
+        @keyframes slideStep { from{opacity:0; transform:translateY(20px);} to{opacity:1; transform:translateY(0);} }
+        .cook-controls { display: flex; gap: 20px; margin-top: 30px; }
+        .big-btn { padding: 15px 40px; font-size: 18px; border-radius: 50px; border: 2px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; font-weight: bold; }
+        .step-counter { color: #555; font-size: 14px; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 10px; }
+        .mic-status { position:absolute; top:20px; left:20px; color:#555; font-size:10px; border:1px solid #333; padding:5px; border-radius:4px; }
+        
+        /* CONFETTI CANVAS */
+        #confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 6000; }
+
+        /* DASHBOARD & EXTRAS */
+        .dashboard-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 20px; }
+        .stat-card { background: var(--input-bg); padding: 15px; border-radius: 4px; border: 1px solid var(--glass-border); text-align: center; }
+        .stat-num { font-size: 24px; font-weight: 800; color: var(--accent); display: block; }
+        .stat-label { font-size: 10px; text-transform: uppercase; color: var(--text-sec); letter-spacing: 1px; }
+        .achievement-badge { display:inline-block; padding:5px 10px; border-radius:20px; background:var(--accent); color:#fff; font-size:10px; font-weight:bold; margin-top:5px; box-shadow:0 0 10px var(--accent); }
+        
+        /* TOAST & WIDGETS */
+        #toast-container { position: fixed; bottom: 30px; right: 30px; z-index: 3000; }
+        .toast { background: var(--card-bg); color: var(--accent); border: 1px solid var(--accent); padding: 15px 30px; border-radius: 4px; margin-top: 10px; font-weight: bold; box-shadow: 0 5px 15px rgba(0,0,0,0.3); animation: slideIn 0.3s; }
+        @keyframes slideIn { from{transform:translateX(50px); opacity:0;} to{transform:translateX(0); opacity:1;} }
+
+        /* === NOVOS ESTILOS v8: MODO MINI CHEF === */
+        /* Estilos aplicados quando o modal tem a classe .mini-chef */
+        .modal-box.mini-chef {
+            background: #fffbe6 !important; /* Amarelo clarinho */
+            border: 5px solid #ff9f43 !important; /* Laranja divertido */
+            border-radius: 20px !important;
+            font-family: 'Comic Neue', cursive !important;
+            color: #333 !important;
+        }
+        .mini-chef h2 { font-family: 'Fredoka One', cursive !important; color: #ff6b6b !important; text-shadow: 2px 2px 0px #feca57 !important; font-size: 32px !important; }
+        .mini-chef h4 { color: #54a0ff !important; font-size: 20px !important; text-transform: none !important; border-bottom: 2px dashed #ff9f43 !important; }
+        .mini-chef .checklist-item { font-size: 18px !important; border-bottom: 1px dashed #ff9f43 !important; color: #333 !important; }
+        .mini-chef .nutri-bar-container, .mini-chef .video-container { display: none !important; } /* Simplificar */
+        .mini-chef .tool-btn { border-radius: 20px !important; border: 2px solid #54a0ff !important; font-weight: 800 !important; background: #fff !important; color: #54a0ff !important; }
+        .mini-chef .tool-btn:hover { background: #54a0ff !important; color: #fff !important; }
+        .mini-chef-badge { display:none; background:#ff9f43; color:white; padding:5px 10px; border-radius:15px; font-family:'Fredoka One'; transform:rotate(-5deg); position:absolute; top:20px; left:20px; font-size:14px; box-shadow:3px 3px 0 rgba(0,0,0,0.1); }
+        .modal-box.mini-chef .mini-chef-badge { display:block; }
+        .mini-chef-btn { font-family: 'Fredoka One'; background: #ff9f43; border: none; color: white; padding: 5px 15px; border-radius: 15px; cursor: pointer; }
+
+        /* === NOVOS ESTILOS v8: SIDEBAR & IMPRESSÃO === */
+        .sidebar { position: fixed; top: 0; right: -300px; width: 300px; height: 100vh; background: var(--glass-bg); backdrop-filter: blur(10px); z-index: 4000; transition: 0.3s; border-left: 1px solid var(--glass-border); padding: 20px; overflow-y: auto; }
+        .sidebar.open { right: 0; }
+        .sidebar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px; }
+        .sidebar-item { padding: 15px; border-bottom: 1px solid var(--glass-border); cursor: pointer; display: flex; align-items: center; gap: 10px; font-size: 14px; transition: 0.2s; }
+        .sidebar-item:hover { background: rgba(255,255,255,0.05); color: var(--accent); padding-left: 20px; }
+
+        @media print {
+            body { background: white !important; color: black !important; }
+            .app-container, .glass-header, .glass-menu, .no-print, .close-btn, .modal-tools, #toast-container, .timer-widget, .calc-controls, .video-container, .sidebar { display: none !important; }
+            .modal-overlay { position: static !important; display: block !important; background: white !important; padding: 0 !important; }
+            .modal-box { border: none !important; width: 100% !important; max-width: 100% !important; padding: 0 !important; background: white !important; box-shadow: none !important; }
+            #modal-content-area { font-size: 12pt !important; color: black !important; font-family: 'Times New Roman', serif; }
+            /* Layout Estilo Livro de Receitas v8 */
+            .print-header { display: block !important; border-bottom: 3px double #000; margin-bottom: 20px; padding-bottom: 10px; text-align: center; }
+            .print-title { font-size: 30px; font-weight: bold; text-transform: uppercase; }
+        }
+        
+        /* v7 Zen Mode */
+        body.zen-active .glass-header, body.zen-active .glass-menu, body.zen-active .modal-tools, body.zen-active .close-btn { opacity:0; pointer-events:none; }
+        body.zen-active .modal-box { border:none; background:var(--bg-body); width:100%; max-width:1000px; height:100vh; max-height:100vh; padding:60px 20%; box-shadow:none; }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="app-container">
+        <header class="glass-header">
+            <div class="logo-area">
+                <div class="logo-icon">💠</div>
+                <div>
+                    <h1>Culinária & Arte</h1>
+                    <p style="font-size:10px; color:var(--accent); font-weight:800; letter-spacing:3px;">DIAMOND v8</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="search-group">
+                    <button class="icon-btn" onclick="toggleFridgeMode()" title="Modo Geladeira (Busca por Ingrediente)" style="margin-right:5px; color:#3498db;">❄️</button>
+                    <select id="sort-select" class="sort-select" onchange="filtrarReceitas('atual')">
+                        <option value="recentes">🕒 Recentes</option>
+                        <option value="az">🔤 A-Z</option>
+                        <option value="tempo">⚡ Rápido</option>
+                        <option value="custo">💰 Barato</option>
+                    </select>
+                    <input type="text" id="search-input" placeholder="BUSCAR..." oninput="filtrarReceitas('todos')">
+                </div>
+                <button class="icon-btn" onclick="abrirPlanner()" title="Planejamento">📅</button>
+                <button class="icon-btn" onclick="abrirDashboard()" title="Dashboard">📊</button>
+                <button class="icon-btn" onclick="abrirConfig()" title="Configurações">⚙️</button>
+                <button class="icon-btn" onclick="toggleSidebar()" title="Menu Ultimate" style="border:1px solid var(--glass-border); border-radius:50%; width:30px; height:30px; display:flex; align-items:center; justify-content:center; margin-left:10px;">➕</button>
+            </div>
+        </header>
+
+        <div id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3 style="color:var(--accent);">FERRAMENTAS v8</h3>
+                <button onclick="toggleSidebar()" style="background:none; border:none; color:var(--text-main); cursor:pointer;">✕</button>
+            </div>
+            
+            <div class="sidebar-item" onclick="toggleHighContrast()">
+                <span>👁️</span> Alto Contraste (Acessibilidade)
+            </div>
+            <div class="sidebar-item" onclick="toggleSugestaoModal()">
+                <span>🧙‍♂️</span> O que cozinhar hoje? (Smart)
+            </div>
+            <div class="sidebar-item" onclick="baixarPDFLivro()">
+                <span>📖</span> Gerar PDF Estilo Livro
+            </div>
+            <div class="sidebar-item" onclick="toggleConverter()">
+                <span>⚖️</span> Conversor de Medidas
+            </div>
+            <div class="sidebar-item" onclick="toggleTimerWidget()">
+                <span>⏱️</span> Timer de Cozinha
+            </div>
+            <div class="sidebar-item" onclick="sortearReceita()">
+                <span>🎲</span> Sortear Jantar
+            </div>
+        </div>
+
+        <nav class="glass-menu">
+            <button class="menu-btn active" id="btn-todos" onclick="filtrarReceitas('todos')">Todas</button>
+            <button class="menu-btn" id="btn-favoritos" onclick="filtrarReceitas('favoritos')">Favoritos</button>
+            <button class="menu-btn" id="btn-salgado" onclick="filtrarReceitas('salgado')">Salgados</button>
+            <button class="menu-btn" id="btn-doce" onclick="filtrarReceitas('doce')">Doces</button>
+            <button class="menu-btn" id="btn-bebida" onclick="filtrarReceitas('bebida')">Bebidas</button>
+            <button class="menu-btn" id="btn-infantil" onclick="filtrarReceitas('infantil')">🧸 Infantil</button>
+        </nav>
+
+        <main class="content">
+            <div class="glass-card">
+                <div style="display:flex; justify-content:space-between;">
+                    <h3 style="margin-bottom:20px; color:var(--accent); font-family:'Playfair Display';">Nova Receita</h3>
+                    <span id="draft-indicator" style="font-size:10px; color:var(--text-sec); display:none;">💾 Rascunho salvo</span>
+                </div>
+                <form id="recipe-form">
+                    <input type="text" id="nome" class="auto-save" placeholder="NOME DO PRATO" required>
+                    <input type="url" id="foto" class="auto-save" placeholder="URL DA FOTO (Link)">
+                    <input type="url" id="video" class="auto-save" placeholder="LINK DO YOUTUBE (Opcional)">
+                    <div class="row-inputs">
+                        <input type="text" id="tempoPreparo" class="auto-save" placeholder="TEMPO (ex: 30min)">
+                        <input type="text" id="rendimento" class="auto-save" placeholder="PORÇÕES">
+                        <input type="number" id="custo" class="auto-save" placeholder="CUSTO (R$)" step="0.01">
+                    </div>
+                    <div class="row-inputs" style="border:1px dashed var(--glass-border); padding:10px; border-radius:4px; margin-bottom:10px;">
+                        <input type="number" id="calorias" class="auto-save" placeholder="Kcal">
+                        <input type="number" id="proteinas" class="auto-save" placeholder="Prot (g)">
+                        <input type="number" id="carbos" class="auto-save" placeholder="Carbo (g)">
+                    </div>
+                    <div class="row-inputs">
+                        <select id="dificuldade" class="auto-save">
+                            <option value="Fácil">🟢 FÁCIL</option>
+                            <option value="Médio">🟡 MÉDIO</option>
+                            <option value="Difícil">🔴 DIFÍCIL</option>
+                            <option value="Chef">⚪ CHEF</option>
+                        </select>
+                        <select id="categoria" class="auto-save">
+                            <option value="salgado">🥐 SALGADO</option>
+                            <option value="doce">🍰 DOCE</option>
+                            <option value="bebida">🍹 BEBIDA</option>
+                            <option value="infantil">🧸 INFANTIL</option>
+                        </select>
+                    </div>
+                    <input type="text" id="tags" class="auto-save" placeholder="#TAGS">
+                    <textarea id="ingredientes" class="auto-save" rows="3" placeholder="LISTA DE INGREDIENTES..." required></textarea>
+                    <textarea id="modoPreparo" class="auto-save" rows="3" placeholder="MODO DE PREPARO COMPLETO..." required></textarea>
+                    <button type="submit" id="btn-salvar" class="gradient-btn">SALVAR NO SISTEMA</button>
+                </form>
+            </div>
+
+            <h2 style="margin-bottom:20px; color:var(--text-sec); font-size:14px; text-transform:uppercase; letter-spacing:2px;">Minha Coleção</h2>
+            <div id="recipe-grid" class="recipe-grid"></div>
+        </main>
+    </div>
+
+    <div id="converter-box" style="display:none; position:fixed; top:80px; right:320px; width:250px; background:var(--card-bg); border:1px solid var(--accent); border-radius:8px; padding:15px; z-index:2400;">
+        <h5 style="color:var(--accent); margin-bottom:10px;">CONVERSOR RÁPIDO</h5>
+        <div style="display:flex; gap:5px;">
+            <input type="number" id="conv-mass-in" placeholder="Xícaras" oninput="convMass()" style="width:50%; font-size:12px;">
+            <input type="text" id="conv-mass-out" placeholder="ml" readonly style="width:50%; font-size:12px; border:none; background:transparent;">
+        </div>
+        <script>window.convMass = function() { const x = parseFloat(document.getElementById('conv-mass-in').value); if(!isNaN(x)) document.getElementById('conv-mass-out').value = (x * 240).toFixed(0) + ' ml'; };</script>
+    </div>
+
+    <div id="timer-widget" class="timer-widget" style="display:none; position:fixed; bottom:20px; left:20px; width:220px; background:var(--card-bg); border:1px solid var(--accent); border-radius:8px; padding:15px; z-index:2500;">
+        <div style="display:flex; justify-content:space-between; color:var(--text-sec); font-size:10px;"><span>COZINHA</span><span style="cursor:pointer;" onclick="toggleTimerWidget()">×</span></div>
+        <div id="timer-display" style="font-family:'Playfair Display'; font-size:36px; text-align:center; color:var(--accent); font-weight:bold;">00:00</div>
+        <div style="display:flex; gap:5px;"><button onclick="addTime(1)">+1m</button><button onclick="toggleTimerState()" id="btn-timer-action">▶</button><button onclick="resetTimer()">↺</button></div>
+    </div>
+
+    <div id="modal-overlay" class="modal-overlay" onclick="fecharModais(event)">
+        <div id="modal-box-receita" class="modal-box">
+            <div class="mini-chef-badge">🧸 MODO MINI CHEF</div>
+            
+            <button class="close-btn no-print" onclick="fecharModalPrincipal()">×</button>
+            <button class="no-print" onclick="toggleZen()" style="position:absolute; top:15px; right:50px; background:none; border:none; cursor:pointer; font-size:20px;" title="Zen Mode">🧘</button>
+            
+            <button class="no-print mini-chef-btn" id="btn-toggle-mini" onclick="toggleMiniChef()" style="position:absolute; top:15px; right:90px; display:none;">🧸 Modo Kids</button>
+
+            <div class="print-header" style="display:none;"><div class="print-title">Culinária Diamond</div><p>Receita Selecionada da Sua Coleção</p></div>
+
+            <div id="modal-content-area"></div>
+
+            <div class="modal-tools no-print">
+                <button onclick="agendarReceita()" class="tool-btn" style="border-color:#3498db; color:#3498db;">📅 Agendar</button>
+                <button onclick="verificarSeguranca()" class="tool-btn cook-mode">👨‍🍳 Modo Cozinha</button>
+                <button onclick="compartilharWhatsapp()" class="tool-btn">📱 Zap</button>
+                <button onclick="lerReceita()" class="tool-btn">🔊 Ouvir</button>
+                <button onclick="window.print()" class="tool-btn">🖨️ Imprimir</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="safety-modal" class="modal-overlay">
+        <div class="modal-box" style="max-width:400px; text-align:center; border-color:#e74c3c;">
+            <h2 style="color:#e74c3c; font-family:'Fredoka One';">🛑 PARE!</h2>
+            <p style="margin:20px 0; font-size:18px;">Você está no modo Infantil.</p>
+            <ul style="text-align:left; margin-bottom:20px; color:var(--text-sec);">
+                <li>🔥 Peça ajuda para usar o fogão/forno.</li>
+                <li>🔪 Cuidado com facas afiadas.</li>
+                <li>🧼 Lave as mãos antes de começar!</li>
+            </ul>
+            <button onclick="document.getElementById('safety-modal').style.display='none'; iniciarModoCozinha()" class="gradient-btn" style="background:#2ecc71;">JÁ CHAMEI UM ADULTO!</button>
+        </div>
+    </div>
+
+    <div id="smart-modal" class="modal-overlay" onclick="fecharModais(event)">
+        <div class="modal-box" style="max-width:500px;">
+            <button class="close-btn" onclick="document.getElementById('smart-modal').style.display='none'">×</button>
+            <h2 style="color:var(--accent); text-align:center; font-family:'Playfair Display';">O que tem na geladeira?</h2>
+            <p style="text-align:center; font-size:12px; color:var(--text-sec); margin-bottom:20px;">Digite até 3 ingredientes que você precisa usar.</p>
+            <div class="row-inputs">
+                <input id="smart-1" placeholder="Ex: Ovo">
+                <input id="smart-2" placeholder="Ex: Tomate">
+                <input id="smart-3" placeholder="Ex: Queijo">
+            </div>
+            <button onclick="buscarSugestao()" class="gradient-btn">ENCONTRAR RECEITA PERFEITA</button>
+            <div id="smart-results" style="margin-top:20px;"></div>
+        </div>
+    </div>
+
+    <div id="dashboard-overlay" class="modal-overlay" onclick="fecharModais(event)">
+        <div class="modal-box">
+            <button class="close-btn" onclick="document.getElementById('dashboard-overlay').style.display='none'">×</button>
+            <h2 style="color:var(--accent); font-family:'Playfair Display'; margin-bottom:20px; text-align:center;">Dashboard</h2>
+            <div id="dashboard-content"></div>
+        </div>
+    </div>
+
+    <div id="planner-overlay" class="modal-overlay" onclick="fecharModais(event)">
+        <div class="modal-box">
+            <button class="close-btn" onclick="document.getElementById('planner-overlay').style.display='none'">×</button>
+            <h2 style="color:var(--accent); text-align:center;">Planejamento Semanal</h2>
+            <div id="planner-content" style="margin-top:20px;"></div>
+            <div style="margin-top:20px; text-align:right;">
+                <button onclick="gerarListaSemana()" class="gradient-btn" style="width:auto; display:inline-block;">🛒 GERAR LISTA DE COMPRAS</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="cook-mode-overlay">
+        <div class="mic-status" id="mic-status">🎙️ OFF</div>
+        <div class="step-counter" id="cook-step-count">PASSO 1</div>
+        <div class="step-display" id="cook-text">Prepare os ingredientes...</div>
+        <div class="cook-controls">
+            <button class="big-btn" onclick="mudarPasso(-1)">❮</button>
+            <button class="big-btn" onclick="fecharModoCozinha()">SAIR</button>
+            <button class="big-btn" onclick="mudarPasso(1)">❯</button>
+        </div>
+    </div>
+
+    <div id="config-overlay" class="modal-overlay" onclick="fecharModais(event)">
+        <div class="modal-box" style="max-width:400px;">
+            <button class="close-btn" onclick="document.getElementById('config-overlay').style.display='none'">×</button>
+            <h2 style="text-align:center; color:var(--accent); margin-bottom:20px;">CONFIG</h2>
+            <div id="auth-area" style="text-align:center; border:1px solid var(--accent); padding:20px; margin-bottom:20px;"></div>
+            <button onclick="alternarModoClaro()" class="gradient-btn">🌗 Tema Claro/Escuro</button>
+            <div style="display:flex; gap:10px; justify-content:center; margin-top:15px;">
+                <button onclick="mudarCor('#d4af37')" style="width:30px; height:30px; background:#d4af37; border-radius:50%; border:none;"></button>
+                <button onclick="mudarCor('#e74c3c')" style="width:30px; height:30px; background:#e74c3c; border-radius:50%; border:none;"></button>
+                <button onclick="mudarCor('#3498db')" style="width:30px; height:30px; background:#3498db; border-radius:50%; border:none;"></button>
+            </div>
+        </div>
+    </div>
+
+    <div id="cart-overlay" class="modal-overlay" onclick="fecharModais(event)">
+        <div class="modal-box">
+            <button class="close-btn" onclick="document.getElementById('cart-overlay').style.display='none'">×</button>
+            <h2 style="color:var(--accent); text-align:center;">Lista de Compras</h2>
+            <div id="cart-items" style="max-height:50vh; overflow-y:auto; margin-bottom:20px;"></div>
+            <div style="display:flex; gap:10px;">
+                <button onclick="copiarCarrinho()" class="gradient-btn" style="background:var(--input-bg); border:1px solid var(--glass-border);">COPIAR</button>
+                <button onclick="limparCarrinho()" class="gradient-btn" style="background:#d63031;">LIMPAR</button>
+            </div>
+        </div>
+    </div>
+
+    <div style="position:fixed; bottom:20px; right:20px; z-index:2900;" class="no-print">
+        <button onclick="abrirCarrinho()" style="width:60px; height:60px; border-radius:50%; background:var(--accent); color:#fff; border:none; box-shadow:0 10px 20px rgba(0,0,0,0.5); font-size:24px; cursor:pointer;">🛒</button>
+        <span id="cart-count" style="position:absolute; top:-5px; right:-5px; background:red; color:white; font-size:10px; width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold;">0</span>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script>
+        // === VARIÁVEIS DO SISTEMA ===
+        let receitas = [], usuarios = [], usuarioLogado = null, carrinhoCompras = [];
+        let configs = { cor: '#d4af37', fonte: '16', modoClaro: false };
+        let indiceEdicao = -1, authMode = 0, timerTime = 0, timerInterval = null, isTimerRunning = false;
+        let synth = window.speechSynthesis, receitaAtualParaZap = null;
+        let passosCozinha = [], passoAtual = 0;
+        let currentIngredients = [], modoGeladeira = false, plannerData = {};
+        let recognition = null;
+        
+        // v8 Variáveis
+        let isMiniChef = false;
+
+        window.onload = function() {
+            carregarDados();
+            initAutoSave();
+            filtrarReceitas('todos');
+            initVoice();
+            // v8 Check se navegador suporta
+            if(!window.print) document.querySelector('.tool-btn.print').style.display='none';
+        };
+
+        // === v8: FUNÇÕES NOVAS (EXTRAS & ACESSIBILIDADE) ===
+        window.toggleSidebar = function() {
+            document.getElementById('sidebar').classList.toggle('open');
+        };
+
+        window.toggleHighContrast = function() {
+            document.body.classList.toggle('high-contrast');
+            showToast("Modo Alto Contraste: " + (document.body.classList.contains('high-contrast') ? "ON" : "OFF"));
+            toggleSidebar(); // fecha sidebar
+        };
+
+        window.toggleMiniChef = function() {
+            const modal = document.getElementById('modal-box-receita');
+            isMiniChef = !isMiniChef;
+            if(isMiniChef) {
+                modal.classList.add('mini-chef');
+                document.getElementById('btn-toggle-mini').innerText = "Sair do Modo Kids";
+                showToast("🧸 Modo Mini Chef Ativado!");
+            } else {
+                modal.classList.remove('mini-chef');
+                document.getElementById('btn-toggle-mini').innerText = "🧸 Modo Kids";
+            }
+        };
+
+        window.verificarSeguranca = function() {
+            if(isMiniChef) {
+                document.getElementById('safety-modal').style.display = 'flex';
+            } else {
+                iniciarModoCozinha();
+            }
+        };
+
+        window.baixarPDFLivro = function() {
+            // Prepara o layout para impressão bonita
+            toggleSidebar();
+            if(receitaAtualParaZap) {
+                // Se tem receita aberta, imprime ela
+                window.print();
+            } else {
+                alert("Abra uma receita primeiro para gerar o PDF dela!");
+            }
+        };
+
+        window.toggleSugestaoModal = function() {
+            document.getElementById('smart-modal').style.display = 'flex';
+            toggleSidebar();
+        };
+
+        // v8: Busca Inteligente (Sistema de Pontos)
+        window.buscarSugestao = function() {
+            const i1 = document.getElementById('smart-1').value.toLowerCase().trim();
+            const i2 = document.getElementById('smart-2').value.toLowerCase().trim();
+            const i3 = document.getElementById('smart-3').value.toLowerCase().trim();
+            const searchTerms = [i1, i2, i3].filter(t => t.length > 0);
+
+            if(searchTerms.length === 0) return alert("Digite algo!");
+
+            // Algoritmo de Ranking
+            const results = receitas.map(r => {
+                let points = 0;
+                const ingText = r.ingredientes.toLowerCase();
+                searchTerms.forEach(term => { if(ingText.includes(term)) points++; });
+                return { r, points };
+            }).filter(item => item.points > 0).sort((a,b) => b.points - a.points);
+
+            const resDiv = document.getElementById('smart-results');
+            resDiv.innerHTML = '';
+            
+            if(results.length === 0) {
+                resDiv.innerHTML = '<p>Nenhuma receita encontrada com esses itens :(</p>';
+            } else {
+                results.slice(0, 3).forEach(item => { // Top 3
+                    const pct = Math.round((item.points / searchTerms.length) * 100);
+                    resDiv.innerHTML += `
+                        <div style="background:var(--input-bg); border:1px solid var(--glass-border); padding:10px; margin-bottom:5px; border-radius:4px; display:flex; justify-content:space-between; align-items:center;">
+                            <div>
+                                <span style="font-weight:bold; color:var(--accent);">${item.r.nome}</span>
+                                <div style="font-size:10px; color:var(--text-sec);">Match: ${pct}% dos ingredientes</div>
+                            </div>
+                            <button onclick="abrirDetalhesPeloID(${item.r.id})" style="background:var(--accent); color:white; border:none; padding:5px 10px; border-radius:4px; cursor:pointer;">VER</button>
+                        </div>
+                    `;
+                });
+            }
+        };
+
+        // === v8: Fuzzy Search Simplificado na Filtragem ===
+        // Pequena melhoria na função de filtrar para aceitar erros simples
+        function fuzzyMatch(text, search) {
+            // Remove acentos
+            const normalize = str => str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+            return normalize(text).includes(normalize(search));
+        }
+
+        // === FUNÇÕES CORE (MANTIDAS DO v7.1) ===
+        window.toggleFridgeMode = function() {
+            modoGeladeira = !modoGeladeira;
+            const input = document.getElementById('search-input');
+            if(modoGeladeira) {
+                input.placeholder = "INGREDIENTES (ex: ovo, leite)";
+                input.classList.add('fridge-active');
+                showToast("❄️ MODO GELADEIRA: Busque por ingredientes!");
+            } else {
+                input.placeholder = "BUSCAR...";
+                input.classList.remove('fridge-active');
+                showToast("Busca Normal Restaurada");
+            }
+            filtrarReceitas('todos');
+        };
+
+        window.filtrarReceitas = function(filtroOuEvento) {
+            let filtro = filtroOuEvento;
+            if(filtro === 'atual') {
+                const active = document.querySelector('.menu-btn.active');
+                filtro = active ? active.id.replace('btn-','') : 'todos';
+            } else {
+                document.querySelectorAll('.menu-btn').forEach(b => b.classList.remove('active'));
+                if(document.getElementById('btn-'+filtro)) document.getElementById('btn-'+filtro).classList.add('active');
+            }
+            const busca = document.getElementById('search-input').value; // v8: usa a logica fuzzy abaixo
+            const ordenacao = document.getElementById('sort-select').value;
+            const grid = document.getElementById('recipe-grid');
+            grid.innerHTML = '';
+
+            let listaFinal = receitas.filter(r => {
+                if(modoGeladeira && busca.length > 0) {
+                    const ingsUsuario = busca.split(',').map(i=>i.trim()).filter(i=>i);
+                    // v8: usa fuzzyMatch
+                    const temIngrediente = ingsUsuario.some(ing => fuzzyMatch(r.ingredientes, ing));
+                    if(!temIngrediente) return false;
+                } else if (!modoGeladeira && busca.length > 0) {
+                    // v8: usa fuzzyMatch para nome e tags
+                    const matchTexto = fuzzyMatch(r.nome, busca) || (r.tags && fuzzyMatch(r.tags, busca));
+                    if(!matchTexto) return false;
+                }
+
+                if(filtro === 'todos') return true;
+                if(filtro === 'favoritos') return r.favorito;
+                return r.categoria === filtro;
+            });
+
+            // Ordenação (Mantida)
+            listaFinal.sort((a, b) => {
+                if (ordenacao === 'az') return a.nome.localeCompare(b.nome);
+                if (ordenacao === 'tempo') { const getNum = (s) => { const m = s.match(/\d+/); return m ? parseInt(m[0]) : 9999; }; return getNum(a.tempo) - getNum(b.tempo); }
+                if (ordenacao === 'custo') { return (parseFloat(a.custo) || 0) - (parseFloat(b.custo) || 0); }
+                return b.id - a.id;
+            });
+
+            if(listaFinal.length === 0) { grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:var(--text-sec); padding:40px;">Nada encontrado.</p>`; return; }
+
+            listaFinal.forEach((r) => {
+                const realIndex = receitas.findIndex(item => item.id === r.id);
+                const bgStyle = r.foto ? `background-image:url('${r.foto}');` : `background: linear-gradient(135deg, #222, #444);`;
+                const noFotoLabel = !r.foto ? `<span style="opacity:0.3; font-size:30px;">🍽️</span>` : '';
+                grid.innerHTML += `
+                    <div class="recipe-card">
+                        <div class="card-img" onclick="abrirDetalhes(${realIndex})" style="${bgStyle} background-size:cover;">
+                            ${noFotoLabel}
+                            <div class="card-badges">
+                                <span class="badge" style="background:var(--accent)">${r.dificuldade}</span>
+                                <span class="badge" style="background:#333">${r.tempo || '-'}</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h3 onclick="abrirDetalhes(${realIndex})">${r.nome}</h3>
+                            <div class="card-actions">
+                                <button class="act-btn" onclick="toggleFavorito(${realIndex})">${r.favorito ? '❤️' : '🤍'}</button>
+                                <button class="act-btn" onclick="adicionarAoCarrinho(${realIndex})">🛒</button>
+                                <button class="act-btn" onclick="editarReceita(${realIndex})">✏️</button>
+                                <button class="act-btn" onclick="deletarReceita(${realIndex})" style="color:#d63031">🗑️</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        };
+
+        // === CRUD & DETALHES ===
+        document.getElementById('recipe-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nova = {
+                id: indiceEdicao >= 0 ? receitas[indiceEdicao].id : Date.now(),
+                nome: document.getElementById('nome').value,
+                foto: document.getElementById('foto').value,
+                video: document.getElementById('video').value,
+                tempo: document.getElementById('tempoPreparo').value,
+                rendimento: document.getElementById('rendimento').value,
+                custo: document.getElementById('custo').value,
+                calorias: document.getElementById('calorias').value,
+                proteinas: document.getElementById('proteinas').value,
+                carbos: document.getElementById('carbos').value,
+                dificuldade: document.getElementById('dificuldade').value,
+                categoria: document.getElementById('categoria').value,
+                tags: document.getElementById('tags').value,
+                ingredientes: document.getElementById('ingredientes').value,
+                modoPreparo: document.getElementById('modoPreparo').value,
+                favorito: indiceEdicao >= 0 ? receitas[indiceEdicao].favorito : false
+            };
+            if(indiceEdicao >= 0) { receitas[indiceEdicao] = nova; indiceEdicao = -1; document.getElementById('btn-salvar').innerText = "SALVAR NO SISTEMA"; }
+            else { receitas.push(nova); }
+            localStorage.setItem('receitas_titanium_v5', JSON.stringify(receitas));
+            document.getElementById('recipe-form').reset();
+            localStorage.removeItem('draft_titanium'); document.getElementById('draft-indicator').style.display = 'none';
+            showToast("Salvo com sucesso!");
+            filtrarReceitas('todos');
+        });
+
+        window.abrirDetalhes = function(index) {
+            const r = receitas[index];
+            receitaAtualParaZap = r;
+            const modal = document.getElementById('modal-overlay');
+            currentIngredients = r.ingredientes.split('\n').map(i => i.trim()).filter(i => i);
+            
+            // v8: Lógica do botão Mini Chef
+            const btnMini = document.getElementById('btn-toggle-mini');
+            if(r.categoria === 'infantil') {
+                btnMini.style.display = 'block';
+                // Auto-ativa mini chef se preferir, mas deixei manual para não assustar
+            } else {
+                btnMini.style.display = 'none';
+                if(isMiniChef) toggleMiniChef(); // reseta se mudar de categoria
+            }
+
+            let videoHtml = '';
+            if(r.video && (r.video.includes('youtube.com') || r.video.includes('youtu.be'))) {
+                let vId = r.video.split('v=')[1];
+                if(!vId) vId = r.video.split('/').pop();
+                const amp = vId.indexOf('&'); if(amp !== -1) vId = vId.substring(0, amp);
+                videoHtml = `<div class="video-container"><iframe src="https://www.youtube.com/embed/${vId}" frameborder="0" allowfullscreen></iframe></div>`;
+            }
+
+            // v8: Melhoria visual nas barras nutri
+            let nutriHtml = '';
+            if(r.calorias || r.proteinas || r.carbos) {
+                nutriHtml = `
+                <div class="nutri-bar-container no-print">
+                    <div class="nutri-item"><span class="nutri-val">${r.calorias||0}</span><span class="nutri-lbl">Kcal</span><div class="nutri-visual"><div class="nutri-fill" style="width:${Math.min((r.calorias/2000)*100, 100)}%; background:#e74c3c;"></div></div></div>
+                    <div class="nutri-item"><span class="nutri-val">${r.proteinas||0}g</span><span class="nutri-lbl">Prot</span><div class="nutri-visual"><div class="nutri-fill" style="width:${Math.min((r.proteinas/100)*100, 100)}%; background:#3498db;"></div></div></div>
+                    <div class="nutri-item"><span class="nutri-val">${r.carbos||0}g</span><span class="nutri-lbl">Carb</span><div class="nutri-visual"><div class="nutri-fill" style="width:${Math.min((r.carbos/300)*100, 100)}%; background:#f1c40f;"></div></div></div>
+                </div>`;
+            }
+
+            document.getElementById('modal-content-area').innerHTML = `
+                <h2 style="color:var(--accent); font-family:'Playfair Display'; font-size:28px;">${r.nome}</h2>
+                <p style="color:var(--text-sec); font-size:12px; margin-bottom:10px;">${r.categoria.toUpperCase()} | ${r.tempo} | ${r.dificuldade} ${r.custo ? ' | R$ '+parseFloat(r.custo).toFixed(2) : ''}</p>
+                ${nutriHtml}
+                ${videoHtml}
+                <div style="display:flex; justify-content:space-between; align-items:end;">
+                    <h4 style="border-bottom:1px solid var(--glass-border); padding-bottom:5px; flex-grow:1;">Ingredientes</h4>
+                    <div class="calc-controls no-print">
+                        <button class="calc-btn active" onclick="calcularPorcao(1)">1x</button>
+                        <button class="calc-btn" onclick="calcularPorcao(2)">2x</button>
+                    </div>
+                </div>
+                <div id="ingredientes-display"></div>
+                <h4 style="margin-top:20px; border-bottom:1px solid var(--glass-border); padding-bottom:5px;">Modo de Preparo</h4>
+                <p style="white-space: pre-wrap; margin-top:10px;">${r.modoPreparo}</p>
+            `;
+            renderIngredientes(currentIngredients);
+            modal.style.display = 'flex';
+        };
+        
+        // Helper para v8 Smart Search abrir modal
+        window.abrirDetalhesPeloID = function(id) {
+            document.getElementById('smart-modal').style.display='none';
+            const index = receitas.findIndex(r => r.id === id);
+            if(index >= 0) abrirDetalhes(index);
+        };
+
+        window.fecharModalPrincipal = function() {
+            document.getElementById('modal-overlay').style.display='none';
+            document.body.classList.remove('zen-active');
+            if(isMiniChef) toggleMiniChef(); // reseta ao fechar
+        };
+
+        // === UTILS GERAIS ===
+        window.editarReceita = function(index) {
+            const r = receitas[index];
+            ['nome','foto','video','tempoPreparo','rendimento','custo','calorias','proteinas','carbos','dificuldade','categoria','tags','ingredientes','modoPreparo'].forEach(id => {
+                 if(document.getElementById(id)) document.getElementById(id).value = (id === 'tempoPreparo' ? r.tempo : r[id] || '');
+            });
+            indiceEdicao = index;
+            document.getElementById('btn-salvar').innerText = "ATUALIZAR RECEITA";
+            document.querySelector('.content').scrollTo(0,0);
+        };
+
+        window.deletarReceita = function(i) { if(confirm('Apagar?')) { receitas.splice(i,1); localStorage.setItem('receitas_titanium_v5', JSON.stringify(receitas)); filtrarReceitas('todos'); } };
+        window.toggleFavorito = function(i) { receitas[i].favorito = !receitas[i].favorito; localStorage.setItem('receitas_titanium_v5', JSON.stringify(receitas)); filtrarReceitas('atual'); };
+        
+        // === MODO COZINHA E VOZ ===
+        function initVoice() {
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                recognition = new SpeechRecognition();
+                recognition.lang = 'pt-BR';
+                recognition.continuous = true;
+                recognition.interimResults = false;
+                recognition.onresult = function(event) {
+                    const last = event.results.length - 1;
+                    const command = event.results[last][0].transcript.trim().toLowerCase();
+                    if(document.getElementById('cook-mode-overlay').style.display === 'flex') {
+                        if(command.includes('próximo')) mudarPasso(1);
+                        if(command.includes('voltar')) mudarPasso(-1);
+                        if(command.includes('sair')) fecharModoCozinha();
+                    }
+                };
+            }
+        }
+        window.iniciarModoCozinha = function() {
+            if(!receitaAtualParaZap) return;
+            passosCozinha = receitaAtualParaZap.modoPreparo.split('\n').map(p=>p.trim()).filter(p=>p.length > 2);
+            if(passosCozinha.length === 0) passosCozinha = [receitaAtualParaZap.modoPreparo];
+            passoAtual = 0;
+            atualizarPassoDisplay();
+            document.getElementById('cook-mode-overlay').style.display = 'flex';
+            if(recognition) try{recognition.start();}catch(e){}
+        };
+        window.fecharModoCozinha = function() { document.getElementById('cook-mode-overlay').style.display = 'none'; if(recognition) recognition.stop(); };
+        window.mudarPasso = function(dir) {
+            passoAtual += dir;
+            if(passoAtual < 0) passoAtual = 0;
+            if(passoAtual >= passosCozinha.length) { passoAtual = passosCozinha.length - 1; lancarConfete(); showToast("Prato Finalizado!"); return; }
+            atualizarPassoDisplay();
+        };
+        function atualizarPassoDisplay() {
+            document.getElementById('cook-step-count').innerText = `PASSO ${passoAtual + 1} DE ${passosCozinha.length}`;
+            document.getElementById('cook-text').innerText = passosCozinha[passoAtual];
+        }
+        
+        // === CALCULADORA E RENDER ===
+        window.calcularPorcao = function(fator) {
+            const novosIngredientes = currentIngredients.map(linha => {
+                if(fator === 1) return linha;
+                return linha.replace(/(\d+([.,]\d+)?)/g, (match) => {
+                    let num = parseFloat(match.replace(',','.'));
+                    let novoNum = num * fator;
+                    return Number.isInteger(novoNum) ? novoNum : novoNum.toFixed(1).replace('.',',');
+                });
+            });
+            renderIngredientes(novosIngredientes);
+        };
+        function renderIngredientes(lista) {
+            const html = lista.map(i => `<div class="checklist-item" onclick="this.classList.toggle('checked')">⬜ ${i}</div>`).join('');
+            document.getElementById('ingredientes-display').innerHTML = html;
+        }
+
+        // === CONFETTI ===
+        function lancarConfete() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+            let pieces = [];
+            for(let i=0; i<100; i++) pieces.push({x:Math.random()*canvas.width, y:Math.random()*canvas.height-canvas.height, color: `hsl(${Math.random()*360}, 100%, 50%)`, v: Math.random()*5+2});
+            function draw() {
+                ctx.clearRect(0,0,canvas.width,canvas.height);
+                pieces.forEach(p => { ctx.fillStyle = p.color; ctx.fillRect(p.x, p.y, 8, 8); p.y += p.v; if(p.y > canvas.height) p.y = -10; });
+                if(document.getElementById('cook-mode-overlay').style.display === 'flex') requestAnimationFrame(draw);
+                else ctx.clearRect(0,0,canvas.width,canvas.height);
+            }
+            draw();
+        }
+
+        // === CARREGAMENTO ===
+        function carregarDados() {
+            try {
+                receitas = JSON.parse(localStorage.getItem('receitas_titanium_v5') || '[]');
+                configs = JSON.parse(localStorage.getItem('configs_titanium_v5') || JSON.stringify(configs));
+                carrinhoCompras = JSON.parse(localStorage.getItem('carrinho_titanium') || '[]');
+                plannerData = JSON.parse(localStorage.getItem('planner_titanium') || '{}');
+                aplicarConfigsVisuais();
+                if(document.getElementById('cart-count')) document.getElementById('cart-count').innerText = carrinhoCompras.length;
+            } catch(e) { console.error(e); }
+        }
+        function initAutoSave() {
+            const inputs = document.querySelectorAll('.auto-save');
+            const draft = JSON.parse(localStorage.getItem('draft_titanium') || '{}');
+            if(Object.keys(draft).length > 0) {
+                document.getElementById('draft-indicator').style.display = 'block';
+                inputs.forEach(input => { if(draft[input.id]) input.value = draft[input.id]; });
+            }
+            inputs.forEach(input => {
+                input.addEventListener('input', () => {
+                    const currentDraft = JSON.parse(localStorage.getItem('draft_titanium') || '{}');
+                    currentDraft[input.id] = input.value;
+                    localStorage.setItem('draft_titanium', JSON.stringify(currentDraft));
+                });
+            });
+        }
+
+        // === DASHBOARD E PLANNER ===
+        window.abrirDashboard = function() {
+            const total = receitas.length;
+            const favs = receitas.filter(r => r.favorito).length;
+            const salgados = receitas.filter(r => r.categoria === 'salgado').length;
+            const doces = receitas.filter(r => r.categoria === 'doce').length;
+            const infantil = receitas.filter(r => r.categoria === 'infantil').length;
+            
+            let html = `
+                <div class="dashboard-grid">
+                    <div class="stat-card"><span class="stat-num">${total}</span><span class="stat-label">Receitas</span></div>
+                    <div class="stat-card"><span class="stat-num">${favs}</span><span class="stat-label">Favoritos</span></div>
+                    <div class="stat-card"><span class="stat-num">${infantil}</span><span class="stat-label">Infantil</span></div>
+                </div>
+                <div style="background:var(--input-bg); padding:15px; border-radius:4px;">
+                    <h4 style="margin-bottom:10px; font-size:12px; color:var(--text-sec);">DISTRIBUIÇÃO</h4>
+                    <div style="display:flex; height:20px; border-radius:4px; overflow:hidden;">
+                        <div style="width:${total?(salgados/total)*100:0}%; background:#e67e22;"></div>
+                        <div style="width:${total?(doces/total)*100:0}%; background:#e91e63;"></div>
+                        <div style="width:${total?(infantil/total)*100:0}%; background:#9b59b6;"></div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('dashboard-content').innerHTML = html;
+            document.getElementById('dashboard-overlay').style.display = 'flex';
+        };
+
+        window.abrirPlanner = function() {
+            const container = document.getElementById('planner-content');
+            container.innerHTML = '';
+            const dias = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo'];
+            dias.forEach(dia => {
+                const recId = plannerData[dia];
+                let nomeReceita = recId ? (receitas.find(x => x.id === recId)?.nome || 'Receita Deletada') : 'Livre - Clique para agendar';
+                container.innerHTML += `<div style="padding:10px; border-bottom:1px solid var(--glass-border); display:flex; justify-content:space-between; cursor:pointer;" onclick="agendarNoPlanner('${dia}')"><span style="color:var(--accent); width:80px; font-weight:bold;">${dia}</span><span>${nomeReceita}</span></div>`;
+            });
+            document.getElementById('planner-overlay').style.display = 'flex';
+        };
+        window.agendarNoPlanner = function(dia) {
+            if(confirm(`Limpar ${dia}?`)) { delete plannerData[dia]; localStorage.setItem('planner_titanium', JSON.stringify(plannerData)); abrirPlanner(); }
+        };
+        window.agendarReceita = function() {
+            if(!receitaAtualParaZap) return;
+            const dia = prompt("Digite o dia (ex: Segunda):");
+            if(dia) {
+                const diaNorm = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo'].find(d => d.toLowerCase().includes(dia.toLowerCase().substring(0,3)));
+                if(diaNorm) { plannerData[diaNorm] = receitaAtualParaZap.id; localStorage.setItem('planner_titanium', JSON.stringify(plannerData)); showToast("Agendado!"); }
+            }
+        };
+
+        // === BOILERPLATE UTILS ===
+        window.toggleZen = function() { document.body.classList.toggle('zen-active'); };
+        window.alternarModoClaro = function() { configs.modoClaro=!configs.modoClaro; aplicarConfigsVisuais(); localStorage.setItem('configs_titanium_v5', JSON.stringify(configs)); };
+        window.mudarCor = function(c) { configs.cor=c; aplicarConfigsVisuais(); localStorage.setItem('configs_titanium_v5', JSON.stringify(configs)); };
+        function aplicarConfigsVisuais() { document.documentElement.style.setProperty('--accent', configs.cor); document.body.className = configs.modoClaro ? 'light-mode' : ''; }
+        window.fecharModais = function(e) { if(e.target.className.includes('modal-overlay')) { e.target.style.display='none'; document.body.classList.remove('zen-active'); if(isMiniChef) toggleMiniChef(); } };
+        window.showToast = function(m) { const d=document.createElement('div'); d.className='toast'; d.innerText=m; document.getElementById('toast-container').appendChild(d); setTimeout(()=>d.remove(),3000); };
+        window.compartilharWhatsapp = function() { if(!receitaAtualParaZap)return; const r=receitaAtualParaZap; window.open(`https://wa.me/?text=${encodeURIComponent(r.nome + '\n\n' + r.ingredientes)}`, '_blank'); };
+        window.lerReceita = function() { synth.speak(new SpeechSynthesisUtterance(document.getElementById('modal-content-area').innerText)); };
+        
+        // Carrinho
+        window.adicionarAoCarrinho = function(i) { receitas[i].ingredientes.split('\n').filter(x=>x.trim()).forEach(x=>carrinhoCompras.push({item:x.trim(), check:false})); salvarCarrinho(); showToast("Adicionado!"); };
+        window.abrirCarrinho = function() {
+            const l = document.getElementById('cart-items'); l.innerHTML = '';
+            carrinhoCompras.forEach((c,k) => l.innerHTML += `<div class="checklist-item ${c.check?'checked':''}" onclick="toggleCheck(${k})">${c.check?'✅':'⬜'} ${c.item} <span style="margin-left:auto; color:red;" onclick="delCart(${k})">×</span></div>`);
+            document.getElementById('cart-overlay').style.display='flex';
+        };
+        window.toggleCheck = function(k) { carrinhoCompras[k].check=!carrinhoCompras[k].check; salvarCarrinho(); abrirCarrinho(); };
+        window.delCart = function(k) { carrinhoCompras.splice(k,1); salvarCarrinho(); abrirCarrinho(); };
+        window.limparCarrinho = function() { carrinhoCompras=[]; salvarCarrinho(); abrirCarrinho(); };
+        window.copiarCarrinho = function() { navigator.clipboard.writeText(carrinhoCompras.map(c=>c.item).join('\n')); showToast("Copiado!"); };
+        function salvarCarrinho() { localStorage.setItem('carrinho_titanium', JSON.stringify(carrinhoCompras)); document.getElementById('cart-count').innerText=carrinhoCompras.length; }
+
+        // Extras
+        window.toggleTimerWidget = function() { const w=document.getElementById('timer-widget'); w.style.display=w.style.display==='block'?'none':'block'; toggleSidebar(); };
+        window.toggleConverter = function() { const w=document.getElementById('converter-box'); w.style.display=w.style.display==='block'?'none':'block'; toggleSidebar(); };
+        window.addTime = function(m) { timerTime+=m*60; updTimer(); };
+        window.toggleTimerState = function() { if(isTimerRunning){clearInterval(timerInterval); isTimerRunning=false; document.getElementById('btn-timer-action').innerText="▶";}else{isTimerRunning=true; document.getElementById('btn-timer-action').innerText="⏸"; timerInterval=setInterval(()=>{timerTime--; if(timerTime<=0){clearInterval(timerInterval); alert("TEMPO!");} updTimer();},1000);} };
+        window.resetTimer = function() { clearInterval(timerInterval); isTimerRunning=false; timerTime=0; updTimer(); document.getElementById('btn-timer-action').innerText="▶"; };
+        function updTimer(){ document.getElementById('timer-display').innerText=`${Math.floor(timerTime/60)}:${(timerTime%60).toString().padStart(2,'0')}`; }
+        window.sortearReceita = function() { toggleSidebar(); if(receitas.length){abrirDetalhes(Math.floor(Math.random()*receitas.length));}else{alert("Sem receitas!");} };
+        window.abrirConfig = function() { document.getElementById('config-overlay').style.display = 'flex'; };
+    </script>
+</body>
+</html>
